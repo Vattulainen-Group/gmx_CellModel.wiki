@@ -17,8 +17,13 @@ Does a few checks whether a forcefield can be found in ```-ff-dir```. Then extra
 
 ### CellConstructor
 
-This class creates the internal object of a ```Cell``` (particle coordinates only!). First, the ```Cell`` object is populated by packing the desired number of particles on sphere given by ```cell_radius``` using the Golden spiral method. I experimented with various initial packing shapes, but currently only a perfect sphere is supported. An image of the final object is saved when the ```--verbose``` flag is enabled. The final particle coordinates are saved in ```self.particles```. 
+This class creates the internal object of a ```Cell``` (particle coordinates only!). First, the ```Cell``` object is populated by packing the desired number of particles on sphere given by ```cell_radius``` using the Golden spiral method. I experimented with various initial packing shapes, but currently only a pure sphere is supported. An image of the final object is saved when the ```--verbose``` flag is enabled. The final particle coordinates are saved in ```self.particles```. 
 
 ### CellTopology
 
-Takes the list ```self.particles``` and assigns atomnames to the coordinates based on the input settings. This allows a combination of particle names and particle distributions. Then, if surface bonds are enabled (```nearest_neighbour_springs```)
+Takes the list ```self.particles``` and assigns atomnames to the coordinates based on the input settings which are saved as ```self.atomnames```. This allows a combination of particle names and particle distributions. Then, if surface bonds are enabled (```nearest_neighbour_springs```), nearest neighbours are localized and bonds are drawn between them. A coordinate (.gro) file of a single cell is saved as ```CELL-{timestamp}.gro```. And ```CELL-{timestamp}.itp``` is saved, which selectively checks whether nearest neighbour bonds are enabled. 
+
+## tissue.py
+
+### TissueConstructor
+
