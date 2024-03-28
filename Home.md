@@ -2,3 +2,4 @@
 
 While setup of the necessary input files (coordinates and topologies) is happening in GROMACS formats (.itp/.top/.gro), this would allow conversion to other MD engines (e.g. LAMMPS, CHARMM). Especially as (currently) only simple harmonic bonds and Lennard-Jones potentials are used to parametrize the model, which are widely supported.
 
+NOTE: the code is currently released under a GPL-V3 license but you can release it under every specific license that you want and I don't care. You can remove all mentions of my name from the code and I don't care. Just to let you know :-). 
