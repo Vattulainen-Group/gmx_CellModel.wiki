@@ -27,3 +27,12 @@ Takes the list ```self.particles``` and assigns atomnames to the coordinates bas
 
 ### TissueConstructor
 
+Checks whether a ```Tissue``` simulation was enabled (maybe you just want to simulate a single cell). Then finds the particle names and coordinates, and based on the ```self.cell_gro_content``` names+coords packs the tissue in various ways (split over different functions). 
+
+### MatrixConstructor
+
+First checks whether ```Matrix``` is set to on or off in the JSON (```matrix_on_off```). If it is enabled, continues the class and then builds a matrix based on a single cell or tissue and the subsequent topology. The result of this class is ```self.system_coords``` which includes the final atom names and system coordinates. 
+
+### SystemConstructor
+
+Does a bit of processing on the final coordinates. Fits a box around the coordinates (one can define the vacuum offset in the JSON using: ```box_coord_offset```, if set to 0 the box would be fully periodic in x, y and z). Writes the ```SYSTEM-{timestamp}.gro``` and centers the coordinates. At the level of the code, centering can be disabled by setting ```centering = True``` to False (on line 567). Then, based on the final system (cell, tissue, cell+matrix, tissue+matrix etc)
