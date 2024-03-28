@@ -22,3 +22,5 @@ The programme doesn't have too many options right now. One needs to explicitly l
 cellsimgmx --ff-dir /wrk/matspunt/coding/gmx_CellModel/cellsimgmx/ff --input-dir /wrk/matspunt/coding/gmx_CellModel/cellsim
 gmx/ff --output-dir /wrk/matspunt/coding/gmx_CellModel/cellsimgmx/output
 ```
+
+One can test the coordinate and topology creation modules by adding the flag ```--no-sim```. This will run everything up until the stage of the GROMACS simulations
