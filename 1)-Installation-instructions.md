@@ -4,6 +4,7 @@
 2. By default, you should be on the master branch, with the latest stable code. If you want to make sure you are on this branch, run ```git checkout master```. If you want to install or work on the latest code, run ```git checkout development```
 3. Use a virtual environment: ```python3 -m venv cellsimgmx``` OR **RECOMMENDED** ```conda create -n cellsimgmx```
 4. Activate the venv: ```source cellsimgmx/bin/activate``` or ```conda activate cellsimgmx```
+5. (conda env only). Install pip inside the conda environment: ```conda install pip```. 
 5. (pip installation in a pip venv): simply run ```pip install .``` in the source directory (where setup.py is located)
 6. **Recommended method** (pip installation in a conda venv): Make sure you are using the pip version that is local to your environment (check with ```which pip```). Run ```conda info --envs``` and explicitly hard link to the pip from that environment to prevent problems: ```/path/to/miniconda3/envs/cellsimgmx/bin/pip pip install .``` If your console scripts are not loaded (i.e. ```cellsimgmx``` is not recognized as command) add them to your ```~/.bashrc``` by running ```export PATH="~/.local/bin:$PATH"``` and ```source ~/.bashrc```
 7. To overwrite an existing installation (for instance, because you made changes to the code and want to test them) run: ```pip install ../. –upgrade```. 
