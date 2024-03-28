@@ -1,7 +1,7 @@
 ## Installing the executable ```cellsimgmx``` from GitHub
 
 1. Clone the repository in a local directory: ```git clone https://github.com/matspunt/CellSimGMX.git```
-2. By default, you should be on the master branch, with the latest stable code. If you want to make sure you are on this branch, run ```git checkout master```. If you want to install or work on the latest code, run ```git checkout development```
+2. By default, you should be on the main branch, with the latest stable code. If you want to make sure you are on this branch, run ```git checkout main```. If you want to install or work on the latest code, run ```git checkout development```
 3. Use a virtual environment: ```python3 -m venv cellsimgmx``` OR **RECOMMENDED** ```conda create -n cellsimgmx```
 4. Activate the venv: ```source cellsimgmx/bin/activate``` or ```conda activate cellsimgmx```
 5. (conda env only). Install pip inside the conda environment: ```conda install pip```
