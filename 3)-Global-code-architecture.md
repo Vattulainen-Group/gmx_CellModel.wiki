@@ -1,12 +1,12 @@
 ## Global overview Python code
 
-For those not too familiar with architectures of Python programmes, I will quickly summarize the main Python files and what their aim is. 
+For those not too familiar with architectures of Python programs, I will quickly summarize the main Python files and what their aim is. 
 
-**1)**```__init.py```. This file allows you to import classes in your programme internally. Meaning that you don't have to _explicitly_ link to the Python file on disk where a class resides, but you can simply write ```import SomeClass```. Any new class that is written, should be added to this file so that it can be easily imported in other ```.py``` files. 
+**1)**```__init.py```. This file allows you to import classes in your program internally. Meaning that you don't have to _explicitly_ link to the Python file on disk where a class resides, but you can simply write ```import SomeClass```. Any new class that is written, should be added to this file so that it can be easily imported in other ```.py``` files. 
 
-**2)** ```main.py```. This is the main run script for the programme. Here, ```logging``` is initiated. The default Python logging module is quite convenient as one can create a central log of the programme with details about the execution (written as ```cellsimgmx-{timestamp}.log```). 
+**2)** ```main.py```. This is the main run script for the program. Here, ```logging``` is initiated. The default Python logging module is quite convenient as one can create a central log of the program with details about the execution (written as ```cellsimgmx-{timestamp}.log```). 
 
-Logging comes in three flavours ```INFO```, ```WARNING``` and ```ERROR``` which should be self-explanatory. ```ERRORS``` will always lead to a ```sys.exit(1)``` and prematurely end the programme. **NOTE**: the programme log file is currently saved in the directory where the command to run the programme is _executed_ and not in the given ```--output-dir```. I am not so sure how to change this. A workaround is to always execute the ```cellsimgmx``` command _inside_ the output directory. 
+Logging comes in three flavours ```INFO```, ```WARNING``` and ```ERROR``` which should be self-explanatory. ```ERRORS``` will always lead to a ```sys.exit(1)``` and prematurely end the program. **NOTE**: the program log file is currently saved in the directory where the command to run the program is _executed_ and not in the given ```--output-dir```. I am not so sure how to change this. A workaround is to always execute the ```cellsimgmx``` command _inside_ the output directory. 
 
 In ```main.py```, the modules of the code that need to be executed are called. Not all classes used will be in here, because some classes depend on other classes and execute them in a dependent manner. 
 
