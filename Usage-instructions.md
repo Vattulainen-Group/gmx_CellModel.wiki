@@ -24,3 +24,10 @@ gmx/ff --output-dir /wrk/matspunt/coding/gmx_CellModel/cellsimgmx/output
 ```
 
 One can test the coordinate and topology creation modules by adding the flag ```--no-sim```. This will run everything up until the stage of the GROMACS simulations
+
+## Modifying the input
+
+The programme takes as input two files. A GROMACS compatible forcefield.itp (similar to the Martini definition of particles, minus electrostatics) and a custom input file in the JSON format.
+
+**Forcefield**
+The code supports parsing of _1)_ [atomtypes] directive and an arbitrary number of atoms. name, mass, sigma, epsilon are all saved internally to write the appropiate molecule.itp. _2)_ [nonbond_params] directive for an arbitrary number of cross interactions between particle names. Of course, particle names should match those in the [atomtypes] directive. _3)_ [bondtypes] directive. An arbitrary number of bonds can be added. The programme does not care about the actual parameters you use, you can use all values and bonded types. It simply takes the input as given and does _NO EXPLICIT ERROR CHECKING_. One needs to be especially careful about mistakes in the force field --> these are always propagated in the resulting simulation. Potentially later in the parameterization one would like to add additional L-J interactions (as is done in the GROMOS family of force fields). This can be very easily added as the ```ForcefieldParser``` class is highly modular. 
